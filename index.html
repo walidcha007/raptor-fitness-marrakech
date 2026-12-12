@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raptor Fitness Marrakech | Salle de sport, route de Tahanaout</title>
+<meta name="description" content="Musculation, cardio, boxe, biking et cours collectifs route de Tahanaout à Marrakech. Ouvert 7 jours sur 7. Demande ton inscription sur WhatsApp.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/webp" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@400..700&family=Saira:wdth,wght@50..125,400..900&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          raptor: { light: "#8CCBFF", DEFAULT: "#2A97F6" },
+          wall: "#232529", panel: "#121215", mist: "#A9B1BD",
+        },
+        fontFamily: { sans: ["Figtree", "system-ui", "sans-serif"], display: ["Saira", "Figtree", "sans-serif"], hand: ["Caveat", "cursive"] },
+        keyframes: {
+          "orb-spin": { to: { transform: "rotate(360deg)" } },
+          "border-spin": { from: { transform: "translate(-50%,-50%) rotate(0deg)" }, to: { transform: "translate(-50%,-50%) rotate(360deg)" } },
+          "underline-draw": { from: { transform: "scaleX(0)" }, to: { transform: "scaleX(1)" } },
+          "button-sweep": { "0%,60%": { transform: "translateX(-180%) skewX(-20deg)" }, "100%": { transform: "translateX(380%) skewX(-20deg)" } },
+          "caret-blink": { "50%": { opacity: "0" } },
+          rise: { from: { opacity: "0", transform: "translateY(16px)" }, to: { opacity: "1", transform: "none" } },
+        },
+        animation: {
+          "orb-spin": "orb-spin 24s linear infinite",
+          "border-spin": "border-spin 7s linear infinite",
+          "underline-draw": "underline-draw .9s .45s cubic-bezier(.22,1.2,.36,1) both",
+          "button-sweep": "button-sweep 4.5s ease-in-out infinite",
+          "caret-blink": "caret-blink 1s steps(1) infinite",
+          rise: "rise .7s cubic-bezier(.22,1.2,.36,1) both",
+        },
+      },
+    },
+  };
+</script>
+<style>
+  :root { --spring: cubic-bezier(.34, 1.56, .64, 1); --section: clamp(76px, 10vw, 140px); }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: #000; }
+  .pad { padding-block: var(--section); }
+
+  /* Two cuts of one typeface: wide like the logo lettering, narrow like the lit zone signs */
+  .wide { font-family: Saira, Figtree, sans-serif; font-stretch: 118%; font-weight: 800; letter-spacing: -.03em; line-height: 1; text-wrap: balance; }
+  .narrow { font-family: Saira, Figtree, sans-serif; font-stretch: 58%; font-weight: 800; letter-spacing: -.012em; line-height: .98; }
+
+  /* Interactive states: only opacity and transform move */
+  .tap { position: relative; transition: transform .28s var(--spring); -webkit-tap-highlight-color: transparent; }
+  .tap::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .tap:hover { transform: translateY(-2px); } .tap:hover::after { opacity: .1; }
+  .tap:active { transform: translateY(0) scale(.98); } .tap:active::after { opacity: .18; }
+  .line { position: relative; }
+  .line::after { content: ""; position: absolute; inset-inline: 0; bottom: 8px; height: 2px; background: var(--line, currentColor); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--spring); }
+  .line.on::after { transform: scaleX(1); }
+  .line:hover::after { transform: scaleX(1); } .line.on:hover::after { transform: scaleX(.35); } .line:active { opacity: .7; }
+  :focus-visible { outline: 3px solid #8CCBFF; outline-offset: 3px; border-radius: 6px; }
+  .on-blue :focus-visible { outline-color: #000; }
+
+  /* Photo treatment: cool multiply layer plus a floor shadow */
+  .shot { position: relative; overflow: hidden; isolation: isolate; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .shot::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--tint, #9db6d6); mix-blend-mode: multiply; opacity: .55; }
+  .shot::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, rgb(0 0 0 / .6), transparent 45%); }
+
+  .grain::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .13; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* Each zone keeps the colour of its own sign */
+  .zone { --glow: 42 151 246; }
+  .zone .sign { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+  .zone .room { box-shadow: 0 0 0 1px rgb(var(--glow) / .35), 0 18px 50px -18px rgb(var(--glow) / .55), 0 50px 120px -40px rgb(var(--glow) / .5); }
+
+  .word { -webkit-tap-highlight-color: transparent; position: relative; text-align: left; transition: transform .28s var(--spring); }
+  .word::after { content: ""; position: absolute; inset-inline: 0; bottom: 2px; height: 5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--spring); }
+  .word:hover::after, .word:focus-visible::after { transform: scaleX(1); } .word:active { transform: scale(.97); }
+
+  .field { width: 100%; border-radius: 10px; background: #1d1e23; color: #fff; padding: 13px 15px; font-size: 17px; line-height: 1.4; box-shadow: inset 0 0 0 1px #6d7480; }
+  .field:hover { background: #24262c; } .field::placeholder { color: #9aa2ae; }
+  .field:focus-visible { outline: 3px solid #8CCBFF; outline-offset: 1px; border-radius: 10px; }
+  .field[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #FF8A73; }
+  select.field { appearance: none; padding-right: 44px; background-repeat: no-repeat; background-position: right 15px center; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E"); }
+  .chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .chip span { display: flex; align-items: center; min-height: 46px; padding: 0 17px; border-radius: 10px; background: #1d1e23; color: #d5dae2; box-shadow: inset 0 0 0 1px #6d7480; }
+  .chip:hover span { background: #2a2c33; } .chip:active span { transform: scale(.98); }
+  .chip input:checked + span { background: #fff; color: #000; box-shadow: none; font-weight: 600; }
+  .chip input:focus-visible + span { outline: 3px solid #8CCBFF; outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+    .sweep { display: none; }
+  }
+</style>
+</head>
+<body class="font-sans text-[#ededef] antialiased">
+
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ================= HERO (template) ================= -->
+<div id="top" class="relative isolate min-h-screen w-full overflow-hidden bg-[#000]">
+  <div class="pointer-events-none absolute left-1/2 top-[-260px] -ml-[450px] h-[760px] w-[900px] animate-orb-spin rounded-full bg-[conic-gradient(from_0deg,#8CCBFF,#2A97F6,#0B3FA8,#8CCBFF)] opacity-[0.28] blur-[150px]"></div>
+
+  <header class="absolute left-0 right-0 top-0 z-20 h-20">
+    <div class="mx-auto flex h-full max-w-[1220px] items-center justify-between px-6">
+      <a href="#top" class="tap shrink-0 rounded-lg after:hidden">
+        <img src="assets/logo.webp" width="720" height="363" alt="Raptor Fitness Center" class="block h-[52px] w-auto sm:h-[58px]">
+      </a>
+      <nav class="hidden items-center gap-8 text-base text-[#c3cad4] md:flex" aria-label="Navigation principale" data-en-aria-label="Main navigation">
+        <a href="#salle" class="line py-3 hover:text-white" data-en="The gym">La salle</a>
+        <a href="#activites" class="line py-3 hover:text-white" data-en="Activities">Activités</a>
+        <a href="#avis" class="line py-3 hover:text-white" data-en="Reviews">Avis</a>
+        <a href="#venir" class="line py-3 hover:text-white" data-en="Hours and directions">Horaires et accès</a>
+      </nav>
+      <div class="flex items-center gap-2.5 sm:gap-3.5">
+        <div class="flex h-[44px] items-center rounded-lg border border-[#4a515c] p-[3px] text-sm font-medium" role="group" aria-label="Langue" data-en-aria-label="Language">
+          <button type="button" data-lang="fr" aria-pressed="true" aria-label="Français" class="tap h-full rounded-[5px] px-2.5 text-[#c3cad4] aria-pressed:bg-white/15 aria-pressed:text-white">FR</button>
+          <button type="button" data-lang="en" aria-pressed="false" aria-label="English" class="tap h-full rounded-[5px] px-2.5 text-[#c3cad4] aria-pressed:bg-white/15 aria-pressed:text-white">EN</button>
+        </div>
+        <a href="#inscription" class="tap inline-flex h-[44px] items-center rounded-lg bg-white px-4 text-sm font-semibold text-black" data-en="Sign up">S’inscrire</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="hero" class="relative z-[5] px-5 pb-[230px] pt-[112px] text-center sm:pb-24">
+    <h1 class="wide animate-rise text-[clamp(31px,6.1vw,80px)] text-white">
+      <span data-en="Change your body.">Transforme ton corps.</span><br>
+      <span class="relative inline-block">
+        <span data-en="No excuses.">Pas d’excuses.</span>
+        <span class="absolute -bottom-[14px] left-[-1%] block h-[22px] w-[102%] origin-left animate-underline-draw" aria-hidden="true">
+          <svg viewBox="0 0 520 22" preserveAspectRatio="none" class="h-full w-full overflow-visible">
+            <defs><linearGradient id="underline-gradient" x1="0" x2="1"><stop stop-color="#8CCBFF"/><stop offset=".55" stop-color="#2A97F6"/><stop offset="1" stop-color="#1257B8"/></linearGradient></defs>
+            <path d="M6 14C120 4 300 3 514 12" fill="none" stroke="url(#underline-gradient)" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </span>
+    </h1>
+
+    <p class="mx-auto mt-[34px] max-w-[660px] animate-rise text-balance text-[17px] leading-[1.6] text-mist sm:text-[19px]" data-en="Weights, cardio, boxing, indoor cycling and group classes, plus an outdoor cross training area on the Route de Tahanaout. Open 7 days a week.">Musculation, cardio, boxe, biking et cours collectifs, plus un espace cross training en plein air, route de Tahanaout. Ouvert 7 jours sur 7.</p>
+
+    <div class="mt-[30px] flex animate-rise flex-col justify-center gap-3 sm:flex-row sm:gap-5">
+      <a href="#inscription" class="tap inline-flex h-14 items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-b from-[#1873CE] to-[#0F56A5] px-[34px] text-[17px] font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_0_0_1px_rgba(42,151,246,.6),0_16px_40px_-12px_rgba(42,151,246,.85)]">
+        <span class="sweep absolute inset-y-0 left-0 w-[40%] animate-button-sweep bg-gradient-to-r from-transparent via-white/40 to-transparent" aria-hidden="true"></span>
+        <span class="relative" data-en="Sign up">S’inscrire</span>
+        <svg class="relative h-[18px] w-[18px] shrink-0" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+      <a href="#salle" class="tap inline-flex h-14 items-center justify-center gap-2.5 rounded-xl border border-white/[0.22] bg-black/50 px-[30px] text-[17px] font-bold text-white">
+        <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" aria-hidden="true"><path d="m5 9 7 7 7-7" fill="none" stroke="#2A97F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-en="See the gym">Voir la salle</span>
+      </a>
+    </div>
+
+    <div class="relative mx-auto mt-[34px] w-full max-w-[640px] animate-rise">
+      <div class="absolute -inset-x-[140px] -inset-y-[30px] -z-10 bg-[radial-gradient(closest-side,rgba(0,0,0,.9),transparent)]"></div>
+      <p class="font-hand text-[31px] font-bold leading-tight text-white sm:text-[34px]" data-en="Tell us where you want to start.">Dis-nous par quoi tu commences.</p>
+      <p class="mb-4 mt-2 text-[15px] text-mist" data-en="Pick an activity, fill in the form, send it on WhatsApp.">Choisis une activité, remplis le formulaire, envoie-le sur WhatsApp.</p>
+      <div class="relative text-left shadow-[0_30px_60px_-20px_rgba(0,0,0,.95)]">
+        <div class="pointer-events-none absolute -inset-px overflow-hidden rounded-[17px]" aria-hidden="true"><div class="absolute left-1/2 top-1/2 aspect-square w-[150%] -translate-x-1/2 -translate-y-1/2 animate-border-spin bg-[conic-gradient(#8CCBFF,#2A97F6,#0B3FA8,#23344d_60%,#8CCBFF)]"></div></div>
+        <div class="relative flex items-center gap-2.5 rounded-2xl bg-panel p-3 pl-[18px]">
+          <div class="flex min-h-[44px] min-w-0 flex-1 items-center text-[16px] leading-snug text-[#a0a0aa] sm:text-[17px]" aria-hidden="true">
+            <span><span data-en="I want to start">Je veux commencer</span>
+            <b id="thing" class="font-medium text-white">la boxe</b><i class="ml-0.5 inline-block h-[19px] w-0.5 animate-caret-blink bg-raptor align-[-3px]"></i></span>
+          </div>
+          <button id="pick" type="button" class="tap inline-flex h-[44px] shrink-0 items-center gap-2 rounded-[10px] bg-white px-[18px] text-[15px] font-semibold text-black">
+            <span data-en="Choose">Choisir</span><svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="crowd" class="pointer-events-none absolute bottom-0 left-0 right-0 z-[3] h-[290px] overflow-hidden sm:h-[40vh]" aria-hidden="true"></div>
+</div>
+
+<!-- ================= LA SALLE ================= -->
+<section id="salle" class="relative bg-black">
+  <div class="shot relative h-[min(78vh,760px)] min-h-[500px] [--tint:#b9cdf0]">
+    <img src="assets/halteres.webp" width="1280" height="770" loading="lazy" alt="Rangées d’haltères Hammer Strength sous la lumière bleue de la salle" data-en-alt="Rows of Hammer Strength dumbbells under the gym’s blue lighting">
+    <div class="absolute inset-0 z-[3] bg-[linear-gradient(to_bottom,#000_2%,transparent_34%),linear-gradient(to_top,#000_4%,rgba(0,0,0,.75)_30%,transparent_65%)]"></div>
+    <div class="absolute inset-x-0 bottom-0 z-[4] mx-auto max-w-[1220px] px-6 pb-4">
+      <h2 class="wide max-w-[15ch] text-[clamp(33px,5.6vw,72px)] text-white" data-en="Four zones, each with its own light.">Quatre zones, chacune sa lumière.</h2>
+      <p class="mt-5 max-w-[54ch] text-[18px] leading-[1.7] text-[#d3d9e2]" data-en="Around the weights floor, with its Hammer Strength dumbbells, bars and machines, each discipline has its own space.">Autour du plateau de musculation, avec ses haltères, barres et machines Hammer Strength, chaque discipline a son espace.</p>
+    </div>
+  </div>
+
+  <div class="mx-auto flex max-w-[1220px] flex-col gap-[clamp(64px,8vw,112px)] px-6 pb-[var(--section)] pt-[clamp(56px,7vw,96px)]">
+    <!-- zones -->
+    <article class="zone grid items-center gap-x-10 gap-y-6 [--glow:255_72_24] md:grid-cols-[7fr_5fr]">
+      <div>
+        <img class="sign -ml-6 w-[calc(100%+24px)] max-w-none" src="assets/zone-boxing.webp" width="1280" height="740" loading="lazy" alt="Enseigne lumineuse rouge « Boxing Zone »" data-en-alt="Red backlit Boxing Zone sign">
+        <h3 class="sr-only">Boxing Zone</h3>
+        <p class="mt-5 max-w-[50ch] text-[18px] leading-[1.7] text-[#d3d9e2]" data-en="A padded floor, heavy bags and pads. Boxing classes for kids, women and adults.">Un sol en tatami, des sacs de frappe et des pattes d’ours. Cours de boxe pour enfants, femmes et adultes.</p>
+        <a href="#inscription" data-pick="boxe" class="line on mt-2 inline-block py-3 text-[17px] font-semibold text-white [--line:rgb(var(--glow))]" data-en="Choose boxing">Choisir la boxe</a>
+      </div>
+      <div class="room shot aspect-square rounded-[4px] [--tint:#ffd9c9]"><img src="assets/boxe.webp" width="960" height="960" loading="lazy" alt="Sacs de frappe suspendus au-dessus du tatami" data-en-alt="Heavy bags hanging over the padded floor"></div>
+    </article>
+
+    <article class="zone grid items-center gap-x-10 gap-y-6 [--glow:24_214_140] md:grid-cols-[7fr_5fr]">
+      <div>
+        <img class="sign -ml-6 w-[calc(100%+24px)] max-w-none" src="assets/zone-biking.webp" width="1280" height="740" loading="lazy" alt="Enseigne lumineuse verte « Biking Zone »" data-en-alt="Green backlit Biking Zone sign">
+        <h3 class="sr-only">Biking Zone</h3>
+        <p class="mt-5 max-w-[50ch] text-[18px] leading-[1.7] text-[#d3d9e2]" data-en="A room just for indoor cycling, with ICG bikes.">Une salle réservée au biking, équipée de vélos ICG.</p>
+        <a href="#inscription" data-pick="biking" class="line on mt-2 inline-block py-3 text-[17px] font-semibold text-white [--line:rgb(var(--glow))]" data-en="Choose indoor cycling">Choisir le biking</a>
+      </div>
+      <div class="room shot aspect-square rounded-[4px] [--tint:#cdeedd]"><img src="assets/biking.webp" width="960" height="960" loading="lazy" alt="Vélos de biking ICG alignés dans leur salle" data-en-alt="ICG indoor cycling bikes lined up in their room"></div>
+    </article>
+
+    <article class="zone grid items-center gap-x-10 gap-y-6 [--glow:240_44_200] md:grid-cols-[7fr_5fr]">
+      <div>
+        <img class="sign -ml-6 w-[calc(100%+24px)] max-w-none" src="assets/zone-cardio.webp" width="1280" height="740" loading="lazy" alt="Enseigne lumineuse rose « Cardio Zone »" data-en-alt="Pink backlit Cardio Zone sign">
+        <h3 class="sr-only">Cardio Zone</h3>
+        <p class="mt-5 max-w-[50ch] text-[18px] leading-[1.7] text-[#d3d9e2]" data-en="Life Fitness treadmills facing the windows, cross trainers and stair climbers.">Tapis de course Life Fitness face aux fenêtres, vélos elliptiques et simulateurs d’escalier.</p>
+        <a href="#inscription" data-pick="cardio" class="line on mt-2 inline-block py-3 text-[17px] font-semibold text-white [--line:rgb(var(--glow))]" data-en="Choose cardio">Choisir le cardio</a>
+      </div>
+      <div class="room shot aspect-square rounded-[4px] [--tint:#f3d3ea]"><img src="assets/cardio.webp" width="960" height="960" loading="lazy" alt="Vélos elliptiques et simulateurs d’escalier près des fenêtres" data-en-alt="Cross trainers and stair climbers by the windows"></div>
+    </article>
+
+    <article class="zone grid items-center gap-x-10 gap-y-6 [--glow:40_84_255] md:grid-cols-[7fr_5fr]">
+      <div>
+        <img class="sign -ml-6 w-[calc(100%+24px)] max-w-none" src="assets/zone-moove.webp" width="1280" height="740" loading="lazy" alt="Enseigne lumineuse bleue « Moove Zone »" data-en-alt="Blue backlit Moove Zone sign">
+        <h3 class="sr-only">Moove Zone</h3>
+        <p class="mt-5 max-w-[50ch] text-[18px] leading-[1.7] text-[#d3d9e2]" data-en="The mirrored studio for group classes, with steps, bars and weights.">Le studio avec miroirs pour les cours collectifs, avec steps, barres et poids.</p>
+        <a href="#inscription" data-pick="collectifs" class="line on mt-2 inline-block py-3 text-[17px] font-semibold text-white [--line:rgb(var(--glow))]" data-en="Choose group classes">Choisir les cours collectifs</a>
+      </div>
+      <div class="room shot aspect-square rounded-[4px] [--tint:#c7d6ff]"><img src="assets/studio.webp" width="960" height="960" loading="lazy" alt="Studio de cours collectifs avec miroirs et steps empilés" data-en-alt="Group class studio with mirrors and stacked steps"></div>
+    </article>
+
+    <!-- outside + counter -->
+    <div class="grid gap-x-10 gap-y-12 md:grid-cols-[5fr_7fr]">
+      <figure>
+        <div class="shot aspect-[4/5] rounded-[4px] [--tint:#f2e6cf]"><img src="assets/exterieur.webp" width="720" height="900" loading="lazy" alt="Traîneau et structure de cross training sur le gazon extérieur" data-en-alt="Sled and cross training rig on the outdoor turf"></div>
+        <figcaption class="mt-4 max-w-[44ch] text-[17px] leading-[1.7] text-[#d3d9e2]" data-en="Outside: turf, a sled and a rig for cross training.">Dehors : du gazon, un traîneau et une structure pour le cross training.</figcaption>
+      </figure>
+      <figure class="flex flex-col">
+        <div class="shot aspect-[4/5] rounded-[4px] [--tint:#e6e3f2] md:aspect-auto md:min-h-0 md:flex-1"><img src="assets/comptoir.webp" width="960" height="1280" loading="lazy" class="md:absolute md:inset-0" alt="Mur de protéines et compléments éclairé, au comptoir" data-en-alt="Lit wall of protein and supplements at the counter"></div>
+        <figcaption class="mt-4 max-w-[52ch] text-[17px] leading-[1.7] text-[#d3d9e2]" data-en="At the counter: protein, vitamins and freshly ground espresso.">Au comptoir : protéines, vitamines et espresso fraîchement moulu.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACTIVITÉS ================= -->
+<section id="activites" class="on-blue grain pad relative bg-raptor text-black">
+  <div class="relative mx-auto max-w-[1220px] px-6">
+    <h2 class="wide text-[clamp(33px,5.6vw,72px)]" data-en="Pick your activity.">Choisis ton activité.</h2>
+    <p class="mt-5 max-w-[56ch] text-[18px] leading-[1.7]" data-en="The same list is painted on the front of the building. Tap one to add it to your request.">La même liste est inscrite sur la façade. Touche une activité pour l’ajouter à ta demande.</p>
+    <div id="wall" class="mt-[clamp(40px,5vw,72px)] flex flex-col gap-y-9 md:gap-y-7"></div>
+
+    <dl class="mt-[clamp(56px,7vw,96px)] grid gap-x-10 gap-y-9 sm:grid-cols-3">
+      <div>
+        <dt class="text-[21px] font-bold" data-en="Private coaching">Coaching privé</dt>
+        <dd class="mt-2 max-w-[34ch] text-[17px] leading-[1.7]" data-en="One-to-one sessions with a coach.">Des séances individuelles avec un coach.</dd>
+        <dd><a href="#inscription" data-pick="coaching" class="line on inline-block py-3 text-[17px] font-semibold text-black" data-en="Choose coaching">Choisir le coaching</a></dd>
+      </div>
+      <div>
+        <dt class="text-[21px] font-bold" data-en="For kids">Pour les enfants</dt>
+        <dd class="mt-2 max-w-[34ch] text-[17px] leading-[1.7]" data-en="Boxing classes are open to children too.">Les cours de boxe sont aussi ouverts aux enfants.</dd>
+        <dd><a href="#inscription" data-pick="boxe" data-who="enfant" class="line on inline-block py-3 text-[17px] font-semibold text-black" data-en="Sign up a child">Inscrire un enfant</a></dd>
+      </div>
+      <div>
+        <dt class="text-[21px] font-bold">Barbershop</dt>
+        <dd class="mt-2 max-w-[34ch] text-[17px] leading-[1.7]" data-en="In the same building, with its own door next to the gym entrance.">Dans le même bâtiment, avec sa porte à côté de l’entrée de la salle.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= INSCRIPTION ================= -->
+<section id="inscription" class="pad relative scroll-mt-0 overflow-hidden bg-black">
+  <div class="pointer-events-none absolute -left-[260px] top-[10%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(42,151,246,.3),transparent)]"></div>
+  <div class="relative mx-auto grid max-w-[1220px] gap-x-16 gap-y-10 px-6 lg:grid-cols-[5fr_7fr]">
+    <div>
+      <h2 class="wide text-[clamp(33px,4.4vw,56px)] text-white" data-en="Request your membership.">Demande ton inscription.</h2>
+      <p class="mt-6 max-w-[42ch] text-[18px] leading-[1.7] text-[#d3d9e2]" data-en="The form writes your message, then opens WhatsApp. The team replies with the plans and prices.">Le formulaire prépare ton message, puis ouvre WhatsApp. L’équipe te répond avec les formules et les tarifs.</p>
+      <p class="mt-5 max-w-[42ch] text-[17px] leading-[1.7] text-mist"><span data-en="Rather talk?">Tu préfères parler ?</span> <a href="tel:+212669697262" class="line on inline-block whitespace-nowrap py-2 font-semibold text-white">+212 6 69 69 72 62</a></p>
+    </div>
+
+    <div class="relative">
+      <div class="pointer-events-none absolute -inset-px overflow-hidden rounded-[21px]" aria-hidden="true"><div class="absolute left-1/2 top-1/2 aspect-square w-[1500px] -translate-x-1/2 -translate-y-1/2 animate-border-spin bg-[conic-gradient(#8CCBFF,#2A97F6,#0B3FA8,#23344d_60%,#8CCBFF)]"></div></div>
+      <form id="form" novalidate class="relative flex flex-col gap-7 rounded-[20px] bg-panel p-5 shadow-[0_40px_90px_-40px_rgba(42,151,246,.6)] sm:p-9">
+        <div>
+          <label for="f-name" class="mb-2 block text-[16px] font-semibold text-white" data-en="Full name">Nom et prénom</label>
+          <input id="f-name" name="name" class="field" autocomplete="name" maxlength="80" aria-describedby="e-name" required>
+          <p id="e-name" class="mt-2 text-[15px] text-[#FFA08C]" hidden data-en="Enter your name so the team knows who is writing.">Écris ton nom pour que l’équipe sache qui la contacte.</p>
+        </div>
+
+        <fieldset>
+          <legend class="mb-2 text-[16px] font-semibold text-white" data-en="Who is it for?">Pour qui ?</legend>
+          <div class="flex flex-wrap gap-2.5">
+            <label class="chip relative"><input type="radio" name="who" value="adulte" checked><span data-en="An adult">Un adulte</span></label>
+            <label class="chip relative"><input type="radio" name="who" value="enfant"><span data-en="A child">Un enfant</span></label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="f-activity" class="mb-2 block text-[16px] font-semibold text-white" data-en="Activity">Activité</label>
+          <select id="f-activity" name="activity" class="field" aria-describedby="e-activity" required></select>
+          <p id="e-activity" class="mt-2 text-[15px] text-[#FFA08C]" hidden data-en="Choose an activity from the list.">Choisis une activité dans la liste.</p>
+        </div>
+
+        <fieldset>
+          <legend class="mb-2 text-[16px] font-semibold text-white" data-en="When do you prefer to train?">Quand préfères-tu venir ?</legend>
+          <div class="flex flex-wrap gap-2.5">
+            <label class="chip relative"><input type="radio" name="when" value="any" checked><span data-en="Any time">Peu importe</span></label>
+            <label class="chip relative"><input type="radio" name="when" value="matin"><span data-en="Morning">Matin</span></label>
+            <label class="chip relative"><input type="radio" name="when" value="aprem"><span data-en="Afternoon">Après-midi</span></label>
+            <label class="chip relative"><input type="radio" name="when" value="soir"><span data-en="Evening">Soir</span></label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="f-message" class="mb-2 block text-[16px] font-semibold text-white" data-en="Message (optional)">Message (facultatif)</label>
+          <textarea id="f-message" name="message" rows="3" maxlength="600" class="field resize-y"></textarea>
+        </div>
+
+        <div>
+          <button type="submit" class="tap inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-b from-[#1873CE] to-[#0F56A5] px-[30px] text-[17px] font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_0_0_1px_rgba(42,151,246,.6),0_16px_40px_-12px_rgba(42,151,246,.85)] sm:w-auto" data-en="Send on WhatsApp">Envoyer sur WhatsApp</button>
+          <p class="mt-4 max-w-[52ch] text-[15px] leading-[1.6] text-mist" data-en="This page stores nothing. Your message only leaves when you press send in WhatsApp.">Cette page n’enregistre rien. Ton message part seulement quand tu appuies sur Envoyer dans WhatsApp.</p>
+        </div>
+
+        <div id="sent" role="status" class="-mt-7">
+          <div id="sent-box" hidden class="mt-7 rounded-xl bg-[#13283d] p-5">
+            <p class="text-[17px] font-semibold text-white" data-en="Your message is ready in WhatsApp. Press send there to finish.">Ton message est prêt dans WhatsApp. Appuie sur Envoyer là-bas pour terminer.</p>
+            <p class="mt-2 text-[16px] leading-[1.6] text-[#d3d9e2]" data-en="If WhatsApp didn’t open, copy the message and send it to +212 6 69 69 72 62.">Si WhatsApp ne s’est pas ouvert, copie le message et envoie-le au +212 6 69 69 72 62.</p>
+            <button id="copy" type="button" class="tap mt-4 inline-flex h-[46px] items-center rounded-[10px] bg-white px-[18px] text-[16px] font-semibold text-black" data-en="Copy the message">Copier le message</button>
+            <textarea id="copy-text" readonly hidden rows="6" class="field mt-4" aria-label="Message à copier" data-en-aria-label="Message to copy"></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AVIS ================= -->
+<section id="avis" class="grain pad relative bg-wall">
+  <div class="relative mx-auto max-w-[1220px] px-6">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3">
+      <h2 class="wide text-[clamp(33px,5.6vw,72px)] text-white" data-en="Rated 5.0 on Google.">Noté 5,0 sur Google.</h2>
+      <a href="https://www.google.com/maps/search/?api=1&query=Raptor%20Fitness%20Marrakech&query_place_id=ChIJvTQsfnDlrw0RUnx6FEhP7b4" target="_blank" rel="noopener" class="line on inline-block py-3 text-[17px] font-semibold text-white" data-en="Read the reviews on Google Maps">Lire les avis sur Google Maps</a>
+    </div>
+    <div class="mt-[clamp(40px,5vw,68px)] grid gap-x-16 gap-y-12 lg:grid-cols-[7fr_5fr]">
+      <figure lang="fr">
+        <blockquote class="max-w-[30ch] text-[clamp(24px,2.9vw,37px)] font-medium leading-[1.35] tracking-[-.012em] text-white">« La salle est propre, spacieuse, bien équipée et surtout très bien aérée, un point que j’ai particulièrement apprécié. L’ambiance est agréable et on s’y sent vraiment à l’aise pour s’entraîner. »</blockquote>
+        <figcaption class="mt-6 text-[17px] text-[#c3cad4]">Hamza</figcaption>
+      </figure>
+      <div class="flex flex-col gap-11 lg:pt-2">
+        <figure lang="fr">
+          <blockquote class="max-w-[46ch] text-[19px] leading-[1.65] text-[#e6e9ee]">« L’équipe est super sympa, les machines sont bien entretenues, le côté extérieur cross training est super sympa aussi […] »</blockquote>
+          <figcaption class="mt-3 text-[17px] text-[#c3cad4]">Mounir</figcaption>
+        </figure>
+        <figure lang="en">
+          <blockquote class="max-w-[46ch] text-[19px] leading-[1.65] text-[#e6e9ee]">“The perfect spot to work out and escape the rush hour gyms!”</blockquote>
+          <figcaption class="mt-3 text-[17px] text-[#c3cad4]">Madalena</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VENIR : blue light strips, like the gym’s ceiling ================= -->
+<section id="venir" class="relative bg-black px-3 pt-3 text-white sm:px-8 sm:pt-8 lg:px-[clamp(40px,5vw,76px)] lg:pt-[clamp(40px,5vw,76px)]">
+  <div class="relative bg-[#07090d] shadow-[0_0_0_2px_#2A97F6,0_0_46px_-4px_rgba(42,151,246,.55),inset_0_0_90px_-18px_rgba(42,151,246,.5)]">
+    <div class="mx-auto grid max-w-[1220px] gap-x-14 gap-y-10 px-5 py-10 sm:px-10 sm:py-14 lg:grid-cols-[1fr_1fr] lg:py-[76px]">
+      <div class="shot aspect-[43/45] self-start shadow-[0_2px_4px_rgba(0,0,0,.5),0_28px_70px_-24px_rgba(42,151,246,.6)] [--tint:#cfe4fb]"><img src="assets/facade.webp" width="860" height="900" loading="lazy" alt="Façade de Raptor Fitness : logo et liste des activités au-dessus de l’entrée vitrée" data-en-alt="Raptor Fitness front: logo and activity list above the glass entrance"></div>
+      <div>
+        <h2 class="wide text-[clamp(33px,4.4vw,56px)]" data-en="Come and see us.">Passe nous voir.</h2>
+        <address class="mt-6 text-[19px] not-italic leading-[1.6]">Résidence MALAK, route de Tahanaout (R203)<br>Marrakech 40000</address>
+        <p class="mt-2 text-[17px] leading-[1.7]" data-en="2.9 km from the Chrifia roundabout. Parking on site, step-free entrance.">À 2,9 km du rond-point Chrifia. Parking sur place, entrée accessible en fauteuil roulant.</p>
+
+        <table class="mt-8 w-full max-w-[440px] text-left text-[18px]">
+          <caption class="mb-2 text-left text-[18px] font-bold"><span id="status" data-hours></span></caption>
+          <tbody>
+            <tr data-days="1-6" class="group"><th scope="row" class="py-1.5 pr-6 font-normal group-data-[today]:font-bold" data-en="Monday to Saturday">Lundi au samedi</th><td class="py-1.5 tabular-nums group-data-[today]:font-bold" data-en="7:30 am to 10:30 pm">7h30 à 22h30</td></tr>
+            <tr data-days="0" class="group"><th scope="row" class="py-1.5 pr-6 font-normal group-data-[today]:font-bold" data-en="Sunday">Dimanche</th><td class="py-1.5 tabular-nums group-data-[today]:font-bold" data-en="9:00 am to 8:30 pm">9h00 à 20h30</td></tr>
+          </tbody>
+        </table>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Raptor%20Fitness%20Marrakech&destination_place_id=ChIJvTQsfnDlrw0RUnx6FEhP7b4" target="_blank" rel="noopener" class="tap inline-flex h-14 items-center rounded-xl bg-white px-[26px] text-[17px] font-bold text-black shadow-[0_14px_34px_-12px_rgba(42,151,246,.7)]" data-en="Get directions">Ouvrir l’itinéraire</a>
+          <a href="https://wa.me/212669697262" target="_blank" rel="noopener" class="tap inline-flex h-14 items-center rounded-xl border-2 border-white/60 px-[24px] text-[17px] font-bold" data-en="Write on WhatsApp">Écrire sur WhatsApp</a>
+        </div>
+        <p class="mt-5 text-[17px]"><a href="tel:+212669697262" class="line on inline-block py-2 font-semibold text-raptor-light">+212 6 69 69 72 62</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-black pt-4">
+  <div class="mx-auto flex max-w-[1220px] flex-wrap items-center justify-between gap-x-10 gap-y-6 px-6 py-12">
+    <img src="assets/logo.webp" width="720" height="363" loading="lazy" alt="Raptor Fitness Center" class="h-[84px] w-auto">
+    <nav class="flex flex-wrap gap-x-8 gap-y-1 text-[17px] text-[#c3cad4]" aria-label="Réseaux sociaux" data-en-aria-label="Social media">
+      <a href="https://www.instagram.com/raptorfitnessmarrakech/" target="_blank" rel="noopener" class="line py-3 hover:text-white">Instagram</a>
+      <a href="https://www.tiktok.com/@raptorfitnessmarrakech" target="_blank" rel="noopener" class="line py-3 hover:text-white">TikTok</a>
+      <a href="#top" class="line py-3 hover:text-white" data-en="Back to top">Haut de page</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* ---------- Equipment drawings: black ink, white fill, white sticker edge ---------- */
+const GEAR = (() => {
+  const K = "#000", W = "#fff", A = "#2A97F6";
+  const n = (v) => +v.toFixed(1);
+  const ell = (cx, cy, rx, ry) => `M${n(cx - rx)} ${n(cy)}A${n(rx)} ${n(ry)} 0 1 1 ${n(cx + rx)} ${n(cy)}A${n(rx)} ${n(ry)} 0 1 1 ${n(cx - rx)} ${n(cy)}Z`;
+  const DIGITS = {
+    0: "M4 0H16L20 4V28L16 32H4L0 28V4Z", 1: "M4 6L11 0V32", 2: "M0 4L4 0H16L20 4V12L0 27V32H20",
+    4: "M15 32V0L0 22H21", 5: "M20 0H0V13H15L20 18V27L15 32H4L0 28", 6: "M20 4L16 0H4L0 4V28L4 32H16L20 28V18L16 14H0",
+    3: "M0 4L4 0H16L20 4V12L16 16H7M16 16L20 20V28L16 32H4L0 28", 8: "M4 0H16L20 4V12L16 16H4L0 12V4ZM4 16L0 20V28L4 32H16L20 28V20L16 16",
+  };
+  // flip = the item faces left: geometry is mirrored by the caller, so digits are mirrored back here.
+  const build = (w, h, rot, draw) => (flip, blur = 0) => {
+    const halo = [], ink = [];
+    const P = (d, fill = W, stroke = K, sw = 6) => { halo.push(d); ink.push(`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" fill-rule="evenodd"/>`); };
+    const L = (d, color = K, sw = 5) => ink.push(`<path d="${d}" fill="none" stroke="${color}" stroke-width="${sw}"/>`);
+    const D = (d, fill) => ink.push(`<path d="${d}" fill="${fill}"/>`);
+    const N = (text, cx, cy, size, color, { squash = 1, turn = 0, sw = 6.5 } = {}) => {
+      const s = size / 32, width = text.length * 20 + (text.length - 1) * 9;
+      const glyphs = [...text].map((c, i) => `<path transform="translate(${i * 29 - width / 2} -16)" d="${DIGITS[c]}"/>`).join("");
+      ink.push(`<g transform="translate(${cx} ${cy}) scale(${squash} 1) rotate(${turn}) scale(${flip ? -s : s} ${s})" fill="none" stroke="${color}" stroke-width="${sw}">${glyphs}</g>`);
+    };
+    draw({ P, L, D, N });
+    const body = `<g fill="#fff" stroke="#fff" stroke-width="20">${halo.map((d) => `<path d="${d}"/>`).join("")}</g>${ink.join("")}`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" stroke-linejoin="round" stroke-linecap="round"><filter id="i" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="2" seed="${(w * 7 + h) % 50}"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/>${blur ? `<feGaussianBlur stdDeviation="${blur}"/>` : ""}</filter><g filter="url(#i)"><g transform="${flip ? `translate(${w} 0) scale(-1 1) ` : ""}translate(${w / 2} ${h / 2}) rotate(${rot})">${body}</g></g></svg>`;
+    return "data:image/svg+xml," + encodeURIComponent(svg);
+  };
+
+  const plate = (kg, fill, mark) => build(250, 250, 0, ({ P, L, N }) => {
+    P(ell(0, 0, 106, 106), fill);
+    L(ell(0, 0, 91, 91), mark, 4);
+    P(ell(0, 0, 33, 33), W); L(ell(0, 0, 22, 22)); P(ell(0, 0, 12, 12), K);
+    N(kg, 0, -61, 34, mark); L("M-20 62H20", mark, 7); L("M-11 75H11", mark, 5);
+    L("M-72 -25A76 76 0 0 0 -72 25", mark, 4); L("M72 25A76 76 0 0 0 72 -25", mark, 4);
+  });
+  const gripPlate = build(250, 250, 0, ({ P, L, D }) => {
+    P(ell(0, 0, 106, 106), W); L(ell(0, 0, 94, 94), K, 3);
+    for (const a of [0, 120, 240]) {
+      const pt = (r, deg) => { const t = ((deg + a) * Math.PI) / 180; return `${n(r * Math.cos(t))} ${n(r * Math.sin(t))}`; };
+      D(`M${pt(82, -38)}A82 82 0 0 1 ${pt(82, 38)}Q${pt(78, 50)} ${pt(62, 44)}A60 60 0 0 0 ${pt(62, -44)}Q${pt(78, -50)} ${pt(82, -38)}Z`, K);
+    }
+    P(ell(0, 0, 34, 34), W); P(ell(0, 0, 14, 14), K); L("M-18 -18A26 26 0 0 1 0 -25", K, 3);
+  });
+
+  const handle = ({ P, L }, x0, x1) => {
+    P(`M${x0} -13H${x1}V13H${x0}Z`, W);
+    for (let x = x0 + 16; x < x1 - 12; x += 11) L(`M${x} -8L${x + 7} 8`, K, 3);
+  };
+  const hexDumbbell = (kg, cap, body, mark) => build(330, 270, -20, (d) => {
+    const k = 0.46, R = 72, len = 62;
+    const v = (deg, x, s = 1) => [n(x + k * R * s * Math.cos((deg * Math.PI) / 180)), n(R * s * Math.sin((deg * Math.PI) / 180))].join(" ");
+    const head = (x) => {
+      for (const [a, b] of [[30, 90], [270, 330], [330, 30]]) d.P(`M${v(a, x)}L${v(a, x + len)}L${v(b, x + len)}L${v(b, x)}Z`, body, body === K ? W : K, body === K ? 3.5 : 6);
+      const hex = (s) => "M" + [30, 90, 150, 210, 270, 330].map((a) => v(a, x, s)).join("L") + "Z";
+      d.P(hex(1), cap); d.L(hex(0.8), mark, 3.5);
+      return x;
+    };
+    head(42); handle(d, -60, 44);
+    d.N(kg, head(-104), 0, 34, mark, { squash: 0.6, turn: 14 });
+  });
+  const roundDumbbell = build(330, 260, 18, (d) => {
+    const drum = (x, R, len, side, face) => { const rx = R * 0.42; d.P(`M${x} ${-R}H${x + len}A${n(rx)} ${R} 0 0 1 ${x + len} ${R}H${x}Z`, side); d.P(ell(x, 0, rx, R), face); };
+    drum(84, 62, 34, K, W); drum(50, 74, 30, A, W); handle(d, -62, 52);
+    drum(-92, 74, 30, A, W); drum(-118, 62, 24, K, W); d.L(ell(-118, 0, 20, 48), K, 3.5); d.N("24", -118, 0, 30, K, { squash: 0.58, turn: -12 });
+  });
+  const barbell = build(640, 280, -9, (d) => {
+    const disc = (x, R, len, side, face) => { const rx = R * 0.3; d.P(`M${x} ${-R}H${x + len}A${n(rx)} ${R} 0 0 1 ${x + len} ${R}H${x}Z`, side); d.P(ell(x, 0, rx, R), face); d.L(ell(x, 0, rx * 0.78, R * 0.78), face === K ? W : K, 3.5); };
+    d.P("M226 -11H282V11H226Z", W);
+    disc(216, 58, 14, K, W); disc(194, 84, 18, K, W); disc(166, 102, 24, K, A);
+    d.P("M-170 -8H168V8H-170Z", W); for (let x = -96; x < 110; x += 12) d.L(`M${x} -4L${x + 6} 4`, K, 2.5);
+    disc(-190, 102, 24, K, W); disc(-214, 84, 18, K, A); disc(-236, 58, 14, K, W);
+    d.P("M-286 -11H-236V11H-286Z", W); d.P(ell(-286, 0, 5, 11), W);
+  });
+  const kettlebell = (kg, body, mark) => build(250, 300, 5, ({ P, L, D, N }) => {
+    P("M-58 -28C-84 -92 -62 -128 0 -128C62 -128 84 -92 58 -28ZM-30 -34C-46 -78 -34 -98 0 -98C34 -98 46 -78 30 -34Z", W); D("M-27 -37C-41 -78 -31 -94 0 -94C31 -94 41 -78 27 -37Z", K);
+    L("M-66 -74L-42 -70", K, 4); L("M66 -74L42 -70", K, 4);
+    P("M-48 122C-118 92 -116 -18 -42 -42C-16 -50 16 -50 42 -42C116 -18 118 92 48 122C18 130 -18 130 -48 122Z", body);
+    L("M-74 62C-88 34 -78 4 -56 -12", mark, 5); L("M-42 102C-20 109 20 109 42 102", mark, 4);
+    N(kg, 2, 40, 54, mark, { sw: 7 });
+  });
+  const glove = (fill, mark) => build(270, 300, -8, ({ P, L }) => {
+    P("M-62 46C-92 8 -92 -74 -40 -106C4 -132 78 -122 98 -70C114 -28 100 24 66 50Z", fill);
+    P("M-58 40L70 42L80 116C44 132 -22 132 -58 120Z", W); L("M-60 66C-20 76 40 76 73 64"); L("M-60 96C-20 106 42 106 77 94");
+    L("M4 72L6 100", K, 4); L("M22 72L24 100", K, 4);
+    P("M-56 44C-100 34 -122 -2 -108 -34C-98 -56 -70 -52 -62 -32C-54 -10 -32 -2 -8 -4C14 -5 18 22 -2 32C-18 40 -36 46 -56 44Z", fill, mark);
+    L("M30 -100C62 -92 80 -66 80 -38", mark, 5); L("M-94 -20C-92 -2 -78 14 -62 20", mark, 4);
+  });
+  const shaker = build(190, 300, 9, ({ P, L, D }) => {
+    P("M-50 -66H50L40 112C38 124 -38 124 -40 112Z", W); D("M-46 -6L46 -6L39 110C36 120 -36 120 -39 110Z", K);
+    P("M-58 -98H58V-64H-58Z", A); P("M-30 -98V-120H14V-98Z", W); P("M18 -100C22 -132 52 -130 52 -98", W);
+    L("M18 18H36", W, 4); L("M22 44H35", W, 4); L("M18 70H32", W, 4); L("M-38 -50L-36 -18", K, 4);
+  });
+
+  // s = width relative to the template’s figure, round = rolls as it travels
+  return [
+    { s: 1.0, r: 1, round: true, src: plate("20", K, W) }, { s: 0.92, r: 1, round: true, src: plate("15", W, K) }, { s: 1.04, r: 1, round: true, src: plate("25", A, W) },
+    { s: 0.84, r: 1, round: true, src: gripPlate }, { s: 1.22, r: 270 / 330, src: hexDumbbell("20", W, K, K) }, { s: 1.14, r: 270 / 330, src: hexDumbbell("32", K, W, W) },
+    { s: 1.2, r: 260 / 330, src: roundDumbbell }, { s: 2.1, r: 280 / 640, src: barbell }, { s: 0.94, r: 1.2, src: kettlebell("24", K, W) }, { s: 0.86, r: 1.2, src: kettlebell("16", W, K) },
+    { s: 1.0, r: 300 / 270, src: glove(W, K) }, { s: 1.0, r: 300 / 270, src: glove(K, W) }, { s: 0.6, r: 300 / 190, src: shaker },
+  ];
+})();
+
+/* ---------- Content shared by the typing bar, the wall and the form ---------- */
+const PHONE = "212669697262";
+const GROUPS = [
+  { fr: "Musculation", en: "Strength", items: [
+    { id: "libres", fr: "Charges libres et haltérophilie", en: "Free weights and weightlifting" }, { id: "guidees", fr: "Charges guidées", en: "Weight machines" }, { id: "renfo", fr: "Renforcement musculaire", en: "Muscle conditioning" } ] },
+  { fr: "Combat", en: "Combat", items: [{ id: "boxe", fr: "Boxe anglaise", en: "Boxing" }, { id: "kick", fr: "Kickboxing", en: "Kickboxing" }, { id: "mma", fr: "MMA", en: "MMA" }] },
+  { fr: "Cardio", en: "Cardio", items: [{ id: "cardio", fr: "Espace cardio", en: "Cardio area" }, { id: "biking", fr: "Biking", en: "Indoor cycling" }, { id: "cross", fr: "Cross training", en: "Cross training" }, { id: "step", fr: "Step", en: "Step" }, { id: "jumping", fr: "Jumping", en: "Trampoline jumping" }] },
+  { fr: "Danse", en: "Dance", items: [{ id: "zumba", fr: "Zumba", en: "Zumba" }, { id: "orientale", fr: "Danse orientale", en: "Belly dance" }, { id: "salsa", fr: "Salsa", en: "Salsa" }, { id: "bachata", fr: "Bachata", en: "Bachata" }] },
+  { fr: "Souplesse", en: "Mobility", items: [{ id: "yoga", fr: "Yoga", en: "Yoga" }, { id: "pilates", fr: "Pilates", en: "Pilates" }, { id: "stretching", fr: "Stretching", en: "Stretching" }] },
+];
+const EXTRA = [{ id: "coaching", fr: "Coaching privé", en: "Private coaching" }, { id: "collectifs", fr: "Cours collectifs", en: "Group classes" }, { id: "conseil", fr: "Je ne sais pas encore", en: "I’m not sure yet" }];
+const ACTIVITY = Object.fromEntries([...GROUPS.flatMap((g) => g.items), ...EXTRA].map((a) => [a.id, a]));
+const TYPED = [
+  { id: "boxe", fr: "la boxe", en: "boxing" }, { id: "libres", fr: "la musculation", en: "lifting" }, { id: "cross", fr: "le cross training", en: "cross training" },
+  { id: "biking", fr: "le biking", en: "indoor cycling" }, { id: "yoga", fr: "le yoga", en: "yoga" }, { id: "mma", fr: "le MMA", en: "MMA" }, { id: "zumba", fr: "la zumba", en: "zumba" },
+];
+
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+let lang = "fr";
+
+/* ---------- Activity wall and select ---------- */
+const form = $("#form"), select = form.activity;
+const label = (node, item) => { node.textContent = item.fr; node.dataset.en = item.en; return node; };
+let tone = 0;
+for (const group of GROUPS) {
+  const row = document.createElement("div");
+  row.className = "grid gap-x-10 gap-y-2 md:grid-cols-[170px_1fr]";
+  const name = label(document.createElement("h3"), group);
+  name.className = "text-[19px] font-semibold md:pt-3";
+  const words = document.createElement("div");
+  words.className = "flex flex-wrap gap-x-[clamp(18px,2.6vw,36px)] gap-y-1";
+  for (const item of group.items) {
+    const b = label(document.createElement("button"), item);
+    b.type = "button"; b.dataset.pick = item.id;
+    b.className = `word narrow py-1.5 text-[clamp(37px,5.4vw,70px)] ${tone++ % 2 ? "text-white" : "text-black"}`;
+    words.append(b);
+  }
+  row.append(name, words); $("#wall").append(row);
+}
+const blank = label(document.createElement("option"), { fr: "Choisir une activité", en: "Choose an activity" });
+blank.value = ""; select.append(blank);
+for (const g of [...GROUPS, { fr: "Autre", en: "Other", items: EXTRA }]) {
+  const og = document.createElement("optgroup"); og.label = g.fr; og.dataset.enLabel = g.en;
+  for (const item of g.items) { const o = label(document.createElement("option"), item); o.value = item.id; og.append(o); }
+  select.append(og);
+}
+
+/* ---------- French / English ---------- */
+const ATTRS = [["enAlt", "alt"], ["enAriaLabel", "aria-label"], ["enLabel", "label"]];
+const META = {
+  fr: [document.title, $('meta[name="description"]').content],
+  en: ["Raptor Fitness Marrakech | Gym on the Route de Tahanaout", "Weights, cardio, boxing, indoor cycling and group classes on the Route de Tahanaout in Marrakech. Open 7 days a week. Request your membership on WhatsApp."],
+};
+for (const el of $$("[data-en]")) el.dataset.fr = el.textContent;
+for (const [key, attr] of ATTRS) for (const el of $$(`[data-${key.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())}]`)) el.dataset["fr" + key.slice(2)] = el.getAttribute(attr);
+
+function setLang(next) {
+  lang = next;
+  document.documentElement.lang = lang;
+  for (const el of $$("[data-en]")) el.textContent = el.dataset[lang];
+  for (const [key, attr] of ATTRS) for (const el of $$(`[data-${key.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())}]`)) el.setAttribute(attr, el.dataset[lang + key.slice(2)]);
+  [document.title, $('meta[name="description"]').content] = META[lang];
+  for (const b of $$("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  resetTyping(); showHours();
+}
+for (const b of $$("[data-lang]")) b.addEventListener("click", () => { setLang(b.dataset.lang); try { localStorage.setItem("raptor-lang", lang); } catch {} });
+
+/* ---------- Typing bar ---------- */
+const output = $("#thing");
+let ti = 0, ci = 0, deleting = false, typing;
+function resetTyping() {
+  clearInterval(typing);
+  deleting = false; ci = TYPED[ti][lang].length; output.textContent = TYPED[ti][lang];
+  if (reduced.matches) return;
+  typing = setInterval(() => {
+    const word = TYPED[ti][lang];
+    if (!deleting) { if (++ci > word.length) { deleting = true; ci = word.length + 14; } }
+    else if (--ci < 0) { deleting = false; ti = (ti + 1) % TYPED.length; ci = 0; }
+    output.textContent = word.slice(0, Math.max(0, Math.min(ci, word.length)));
+  }, 80);
+}
+$("#pick").addEventListener("click", () => choose(TYPED[ti].id));
+
+/* ---------- Every activity leads to the form with that activity selected ---------- */
+function choose(id, who) {
+  select.value = id; setError("activity", false);
+  if (who) form.who.value = who;
+  $("#inscription").scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth" });
+  nameField.focus({ preventScroll: true });
+}
+for (const el of $$("[data-pick]")) el.addEventListener("click", (e) => { e.preventDefault(); choose(el.dataset.pick, el.dataset.who); });
+
+/* ---------- Subscription form ---------- */
+const nameField = $("#f-name");
+function setError(field, on) {
+  $(`#f-${field}`).setAttribute("aria-invalid", String(on));
+  $(`#e-${field}`).hidden = !on;
+}
+nameField.addEventListener("input", () => nameField.value.trim() && setError("name", false));
+select.addEventListener("change", () => select.value && setError("activity", false));
+
+function compose() {
+  const checked = (n) => $(`input[name="${n}"]:checked`, form).parentElement.textContent.trim();
+  const t = lang === "fr"
+    ? { hi: "Bonjour Raptor Fitness, je voudrais m’inscrire.", name: "Nom : ", who: "Pour : ", act: "Activité : ", when: "Moment préféré : ", msg: "Message : " }
+    : { hi: "Hello Raptor Fitness, I would like to sign up.", name: "Name: ", who: "For: ", act: "Activity: ", when: "Preferred time: ", msg: "Message: " };
+  const lines = [t.hi, "", t.name + nameField.value.trim(), t.who + checked("who").toLowerCase(), t.act + ACTIVITY[select.value][lang], t.when + checked("when").toLowerCase()];
+  const note = $("#f-message").value.trim();
+  if (note) lines.push(t.msg + note);
+  return lines.join("\n");
+}
+let prepared = "";
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const bad = [["name", !nameField.value.trim()], ["activity", !select.value]];
+  for (const [f, on] of bad) setError(f, on);
+  const first = bad.find(([, on]) => on);
+  if (first) { $("#sent-box").hidden = true; $(`#f-${first[0]}`).focus(); return; }
+  prepared = compose();
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(prepared)}`, "_blank", "noopener");
+  resetCopy(); $("#sent-box").hidden = false;
+});
+const copy = $("#copy"), copyText = $("#copy-text");
+function resetCopy() { copy.textContent = copy.dataset[lang]; copyText.hidden = true; }
+copy.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(prepared); copy.textContent = lang === "fr" ? "Message copié" : "Message copied"; }
+  catch { copyText.value = prepared; copyText.hidden = false; copyText.focus(); copyText.select(); }
+});
+
+/* ---------- Opening hours, in Marrakech time ---------- */
+const HOURS = [[540, 1230], ...Array(6).fill([450, 1350])]; // minutes after midnight, Sunday first
+function showHours() {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Casablanca", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+  const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday), now = +parts.hour * 60 + +parts.minute;
+  const at = (m) => { const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, "0"); return lang === "fr" ? `${h}h${mm}` : `${h % 12 || 12}:${mm} ${h < 12 ? "am" : "pm"}`; };
+  const [open, close] = HOURS[day], tomorrow = HOURS[(day + 1) % 7][0];
+  const text = now >= open && now < close ? [`Ouvert, ferme à ${at(close)}`, `Open, closes at ${at(close)}`]
+    : now < open ? [`Fermé, ouvre à ${at(open)}`, `Closed, opens at ${at(open)}`]
+    : [`Fermé, ouvre demain à ${at(tomorrow)}`, `Closed, opens tomorrow at ${at(tomorrow)}`];
+  $("#status").textContent = text[lang === "fr" ? 0 : 1];
+  for (const row of $$("[data-days]")) row.toggleAttribute("data-today", (row.dataset.days === "0") === (day === 0));
+}
+setInterval(showHours, 30000);
+
+/* ---------- Equipment crossing the hero (template motion; plates also roll) ---------- */
+(() => {
+  const crowd = $("#crowd"), things = [];
+  let mx = 0, tx = 0, last = 0, frame = 0, visible = true;
+  const small = () => innerWidth < 640;
+  // Each drawing is rasterised once per direction and depth, with the depth blur baked in, so frames only move bitmaps.
+  const LEVELS = [0, 1, 2, 3], sprites = new Map(), scale = Math.min(devicePixelRatio || 1, 2);
+  const sprite = (gear, flip, level) => {
+    const key = `${GEAR.indexOf(gear)}|${flip}|${level}`;
+    if (!sprites.has(key)) sprites.set(key, (async () => {
+      const svg = gear.src(flip, level * 1.15), w = Math.round((level ? 170 : 250) * gear.s * (small() ? 0.75 : 1) * scale), img = new Image();
+      try {
+        img.src = svg; await img.decode();
+        const c = document.createElement("canvas"); c.width = w; c.height = Math.round(w * gear.r);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        const blob = await new Promise((done) => c.toBlob(done, "image/png"));
+        return blob ? URL.createObjectURL(blob) : svg;
+      } catch { return svg; }
+    })());
+    return sprites.get(key);
+  };
+  const place = (p, anywhere = false) => {
+    p.gear = GEAR[Math.floor(Math.random() * GEAR.length)];
+    p.t = 31 + Math.random() * 54;
+    const width = (146 + (p.t - 31.8) * 2.62) * p.gear.s * (small() ? 0.62 : 0.86);
+    p.width = width;
+    p.dir = Math.random() < 0.5 ? 1 : -1;
+    p.speed = 108 / (9 + Math.random() * 27);
+    p.edge = 4 + (width / innerWidth) * 50;
+    p.x = anywhere ? -5 + Math.random() * 110 : p.dir > 0 ? -p.edge : 100 + p.edge;
+    p.depth = (p.t - 31) / 54;
+    p.turn = Math.random() * 360;
+    p.wrapper.style.cssText = `top:${p.t.toFixed(2)}%;width:${width.toFixed(1)}px;height:${(width * p.gear.r).toFixed(1)}px;z-index:${Math.floor(p.t)}`;
+    const level = LEVELS[Math.min(3, Math.max(0, Math.round((76 - p.t) / 14)))], token = (p.token = {});
+    p.image.style.opacity = 0;
+    sprite(p.gear, p.dir < 0 && !p.gear.round, level).then((url) => { if (p.token === token) { p.image.src = url; p.image.style.opacity = 1; } });
+  };
+  const draw = (p) => {
+    p.element.style.transform = `translate3d(calc(-50% + ${p.x.toFixed(2)}vw), -50%, 0)`;
+    p.wrapper.style.transform = `translate3d(${(-mx * p.depth * 3).toFixed(2)}vw, 0, 0)`;
+    p.image.style.transform = p.gear.round ? `rotate(${(p.turn + ((p.x / 100) * innerWidth) / (p.width / 2) * 57.3).toFixed(1)}deg)` : "none";
+  };
+  for (let i = 0, count = Math.round(Math.min(46, Math.max(22, innerWidth / 31))); i < count; i++) {
+    const wrapper = document.createElement("div"), element = document.createElement("div"), image = new Image();
+    wrapper.className = "absolute left-0 will-change-transform";
+    element.className = "h-full w-full will-change-transform [backface-visibility:hidden]";
+    image.className = "block h-full w-full"; image.alt = ""; image.draggable = false; image.decoding = "async";
+    element.append(image); wrapper.append(element); crowd.append(wrapper);
+    const p = { wrapper, element, image };
+    place(p, true); draw(p); things.push(p);
+  }
+  const animate = (now) => {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    mx += (tx - mx) * 0.06;
+    for (const p of things) { p.x += p.dir * p.speed * dt; if (p.x > 101 + p.edge || p.x < -1 - p.edge) place(p); draw(p); }
+    frame = requestAnimationFrame(animate);
+  };
+  const sync = () => { cancelAnimationFrame(frame); if (visible && !reduced.matches) { last = performance.now(); frame = requestAnimationFrame(animate); } };
+  addEventListener("pointermove", (e) => { tx = e.clientX / innerWidth - 0.5; }, { passive: true });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(crowd);
+  reduced.addEventListener("change", () => { sync(); resetTyping(); });
+  sync();
+})();
+
+let saved; try { saved = localStorage.getItem("raptor-lang"); } catch {}
+setLang(saved === "en" ? "en" : "fr");
+</script>
+</body>
+</html>

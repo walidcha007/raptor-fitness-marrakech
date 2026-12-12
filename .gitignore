@@ -1,0 +1,6 @@
+# Only the website itself is published: index.html and assets/
+/*
+!/.gitignore
+!/index.html
+!/assets/
+.DS_Store
